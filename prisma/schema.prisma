@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Hero {
+  id          Int    @id @default(autoincrement())
+  title       String
+  subtitle    String
+  description String
+  buttonText  String
+  buttonLink  String
+  image       String
+}
+
+  model About {
+  id          Int    @id @default(autoincrement())
+  subtitle    String
+  title       String
+  description String
+  buttonText  String
+  buttonLink  String
+  image       String
+}
+
+model Program {
+  id          Int    @id @default(autoincrement())
+  title       String
+  category    String
+  description String
+  image       String
+  order       Int
+  featured    Boolean  @default(false)
+}
+
+model Teacher {
+  id          Int    @id @default(autoincrement())
+  name        String
+  subject     String
+  description String
+  image       String
+  order       Int
+  featured    Boolean  @default(false)
+}
+
+model Gallery {
+  id     Int    @id @default(autoincrement())
+  image  String
+  alt    String
+  order  Int
+  featured    Boolean  @default(false)
+}
+
+model RisingStar {
+  id        Int      @id @default(autoincrement())
+  name      String
+  program   String
+  position  String
+  image     String
+  order     Int      @default(0)
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model NewsEvent {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  image       String
+  date        String
+  order       Int      @default(0)
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  program   String
+ review     String
+  image     String
+  rating    Int      @default(5)
+
+  featured  Boolean  @default(false)
+  order     Int      @default(0)
+
+  createdAt DateTime @default(now())
+}
+
+model Application {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String
+  phone         String
+  program       String
+  qualification String
+  passingYear   String
+  message       String
+  createdAt     DateTime @default(now())
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  program   String
+  message   String
+  createdAt DateTime @default(now())
+}
