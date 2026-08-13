@@ -21,7 +21,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
 
               <Image
-                src="/images/POSTER.jfif"
+                src="/images/POSTER.webp"
                 alt="Logo"
                 width={50}
                 height={50}

@@ -72,7 +72,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3">
 
             <Image
-              src="/images/POSTER.jfif"
+              src="/images/POSTER.webp"
               alt="Logo"
               width={45}
               height={45}
